@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<title>Kasu prūdus</title>
+<meta name="claude:search" content="Draft website for a Lithuanian one-person excavator business that digs ponds, levels land and finishes yards. As you scroll, a 3D excavator digs a pond in a cutaway block of ground, the banks are shaped and water fills it. Visitors set the pond's area and depth, see it change in 3D with the amount of soil to dig, and send the size with an enquiry form.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700..900&family=Sofia+Sans:wght@400..800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#10241a;--sky:#8fd6f5;--yel:#ffc41f;--grass:#4f9a34;--top:#3a2417;--clay:#d07a3c;--mud:#1f3a40;--sand:#f3d695;--water:#0f6f9c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip;background:var(--sky)}
+body{margin:0;color:var(--ink);background:var(--sky);font:400 18px/1.5 "Sofia Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit}
+h1,h2,h3,.logo{font-family:"Sofia Sans Extra Condensed","Arial Narrow",Arial,sans-serif;font-weight:900;line-height:.92;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(56px,min(7.8vw,12.6vh),132px)}h2{font-size:clamp(46px,6.6vw,104px)}h3{font-size:clamp(40px,5vw,76px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:8px;background:var(--yel);color:var(--ink);font:800 18px "Sofia Sans",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:#ffd75e}.btn:active{background:#eeb000}
+header{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;gap:28px;padding:16px max(4vw,18px)}
+.logo{font-size:32px;text-decoration:none;margin-right:auto}
+header a:not(.logo):not(.btn){font-weight:700;text-decoration:none;padding:10px 0}header a:not(.logo):not(.btn):hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+header .btn{min-height:46px;background:var(--ink);color:#fff}header .btn:hover{background:#24493a}
+
+.story{position:relative;height:570vh;background:linear-gradient(#7dcdf2,#c9edfb)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s;touch-action:pan-y;cursor:grab}
+.is-3d #c{opacity:1}
+.step{position:absolute;left:max(4vw,18px);right:max(4vw,18px);top:92px;display:flex;justify-content:space-between;gap:20px 60px;align-items:flex-start;transition:opacity .3s,transform .3s,visibility .3s;pointer-events:none}
+.step>*{pointer-events:auto}.step p{font-size:clamp(18px,1.55vw,23px);line-height:1.4;font-weight:500;max-width:25em}
+.step .side{padding-top:14px;display:grid;gap:18px;justify-items:start;flex:0 1 420px}
+.step h1,.step h2{flex:0 1 auto;max-width:9.5em}
+.js .step:not(.on){opacity:0;visibility:hidden;transform:translateY(18px)}
+.a{position:absolute;width:1px;height:1px}
+.plan{flex:0 0 min(100%,520px);display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;background:#fff;border-radius:12px;padding:20px 22px}
+.plan label{font-weight:700;display:flex;justify-content:space-between;gap:8px;font-size:17px}.plan output{font-variant-numeric:tabular-nums}
+.plan p{grid-column:1/-1;font-size:17px;max-width:none}.plan .btn{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--water);cursor:pointer}
+.tag{position:absolute;left:0;top:0;background:var(--ink);color:#fff;font-weight:800;font-size:17px;padding:3px 10px;border-radius:5px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.dim .tag{opacity:1}
+.still{display:none}.no-3d .still{display:block;position:absolute;left:0;right:0;bottom:0;width:100%;height:56%}
+.no-3d #c,.no-3d .tag{display:none}
+
+.lay{position:relative;padding:clamp(54px,6.4vw,100px) max(6vw,18px) clamp(76px,8vw,130px)}
+.lay>svg{position:absolute;left:0;bottom:100%;width:100%;height:46px;margin-bottom:-1px}
+.lay>div{max-width:1280px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 60px;align-items:start;position:relative}
+.lay p{font-size:clamp(18px,1.5vw,22px);max-width:32em}
+.lay b{display:block;margin-top:12px;font-size:17px}
+.st{position:absolute!important;inset:0;width:100%;height:100%!important;margin:0!important;bottom:0!important;pointer-events:none}
+.ask{background:var(--sand)}.ask h2{position:sticky;top:30px}
+details{border-top:2px solid var(--ink)}details:last-child{border-bottom:2px solid var(--ink)}
+summary{cursor:pointer;font-weight:800;font-size:21px;padding:17px 44px 17px 0;position:relative;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:8px;font-size:32px;font-weight:500}details[open] summary::after{content:"–"}
+details p{padding:0 30px 20px 0;font-size:18px}
+#uzklausa{background:var(--water);color:#fff}#uzklausa :focus-visible{outline-color:#fff}
+.tel{font-family:"Sofia Sans Extra Condensed",Arial,sans-serif;font-weight:900;font-size:clamp(42px,4.6vw,68px);line-height:1;display:inline-block;margin:22px 0 4px;text-decoration-thickness:4px;text-underline-offset:8px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}form>div{display:grid;gap:6px;align-content:start}.f{grid-column:1/-1}form label{font-weight:700;font-size:16px}
+form input,select,textarea{width:100%;min-height:54px;padding:12px 15px;border:0;border-radius:8px;background:#fff;color:var(--ink);font:500 18px "Sofia Sans",Arial,sans-serif}textarea{min-height:120px;resize:vertical}
+#msg{font-weight:700}#msg:empty{display:none}
+footer{background:#08405b;color:#fff;padding:26px max(6vw,18px);display:flex;flex-wrap:wrap;gap:8px 30px;align-items:center;font-size:16px}
+@media(max-width:1000px){.step{flex-direction:column}.step .side{padding-top:0;flex:none}.plan{flex:none;width:100%}.step h2{max-width:none}}
+@media(max-width:760px){header a:not(.logo):not(.btn){display:none}header{padding:12px 18px}.step{top:78px;gap:14px}.step .side{gap:14px}h1{font-size:clamp(52px,16.5vw,92px)}.lay>div{grid-template-columns:minmax(0,1fr)}.ask h2{position:static}.plan{padding:14px 16px;gap:2px 18px}.plan p,.plan label{font-size:16px}.plan p{line-height:1.3}.step h2{font-size:clamp(44px,13vw,72px)}.lay>svg{height:26px}}
+@media(max-width:420px){form{grid-template-columns:minmax(0,1fr)}}
+.no-3d .story{height:auto}.no-3d .pin{position:relative;height:auto;padding-bottom:46vw}.no-3d .step{position:static;opacity:1!important;visibility:visible!important;transform:none!important;padding:92px max(4vw,18px) 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<header><a class="logo" href="#pradzia">Kasu prūdus</a><a href="#darbai">Darbai</a><a href="#planuoti">Prūdo dydis</a><a href="#klausimai">Klausimai</a><a class="btn" href="#uzklausa">Susisiekti</a></header>
+<main>
+<section class="story" id="pradzia">
+<div class="a" id="planuoti" style="top:430vh"></div>
+<div class="pin">
+<canvas id="c" role="img" aria-label="Ekskavatorius kasa prūdą, matomą žemės pjūvyje"></canvas>
+<svg class="still" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#5aa53b" d="M0 130h1200v60H0z"/><path fill="#3a2417" d="M0 150h1200v270H0z"/><path fill="#d07a3c" d="M0 200h1200v220H0z"/><path fill="#b9955d" d="M0 340h1200v80H0z"/><path fill="#1c86b8" d="M260 165h680L800 300H400z"/><path fill="#7fd0ee" d="M260 160h680l-10 14H270z"/></svg>
+<span class="tag" id="td"></span><span class="tag" id="tw"></span>
+<div class="step on"><h1>Iškasiu prūdą jūsų sodyboje</h1><div class="side"><p>Kasu ir valau prūdus, išlyginu žemę, sutvarkau aplinką. Nuo pirmo kaušo iki žolės.</p><a class="btn" href="#planuoti">Pasirinkti prūdo dydį</a></div></div>
+<div class="step"><h2>Pirmiausia iškasu</h2><div class="side"><p>Juodžemį atidedu į šoną, kad jo nesugadinčiau. Tada kasu iki sutarto gylio.</p></div></div>
+<div class="step"><h2>Tada suformuoju šlaitus</h2><div class="side"><p>Nuožulnūs krantai negriūva ir prie vandens lengva prieiti. Iškastą žemę paskleidžiu ir išlyginu aplink.</p></div></div>
+<div class="step"><h2>Lieka tik prileisti vandens</h2><div class="side"><p>Prūdas prisipildo, aplink vėl užauga žolė. Galite maudytis, žvejoti ar tiesiog sėdėti ant kranto.</p></div></div>
+<div class="step"><h2>Kokio prūdo norite?</h2><div class="plan"><div><label for="ar">Plotas <output id="oa" for="ar"></output></label><input type="range" id="ar" min="2" max="15" step="1" value="8"></div><div><label for="gy">Gylis <output id="og" for="gy"></output></label><input type="range" id="gy" min="1.5" max="4" step="0.5" value="3"></div><p id="vol"></p><a class="btn" href="#uzklausa" id="take">Klausti kainos už tokį prūdą</a></div></div>
+</div></section>
+
+<section class="lay" id="darbai" style="background:var(--grass)"><div><h2>Ką dar sutvarkau</h2><div><p>Prūdas dažniausiai būna ne vienintelis darbas. Kol technika vietoje, galima sutvarkyti ir visą sklypą.</p></div></div></section>
+<section class="lay" style="background:var(--top);color:#fff"><div><h3>Žemės lyginimas</h3><div><p>Išlyginu duobes ir kauburius, paskleidžiu juodžemį, paruošiu žemę vejai ar statyboms.</p></div></div></section>
+<section class="lay" style="background:var(--clay)"><div><h3>Gerbūvis</h3><div><p>Sutvarkau aplinką po statybų ar kasimo. Suformuoju nuolydžius, paruošiu vietą takams ir įvažiavimui.</p></div></div></section>
+<section class="lay" style="background:var(--mud);color:#fff"><div><h3>Seno prūdo valymas</h3><div><p>Iškasu dumblą, pagilinu ir atnaujinu krantus. Užžėlęs prūdas vėl tampa prūdu.</p></div></div></section>
+<section class="lay ask" id="klausimai"><div><h2>Ko klausia prieš kasant</h2><div>
+<details open><summary>Kiek kainuoja iškasti prūdą?</summary><p>Priklauso nuo ploto, gylio, grunto ir to, ar žemę reikia išvežti. Pigiau, kai ji lieka sklype. Tikslią kainą pasakau apžiūrėjęs vietą.</p></details>
+<details><summary>Ar prūdas laikys vandenį?</summary><p>Molis vandenį laiko pats. Smėlyje gali prireikti molio sluoksnio arba plėvelės. Todėl prieš kasant verta patikrinti gruntą.</p></details>
+<details><summary>Ar reikia leidimo?</summary><p>Priklauso nuo prūdo dydžio ir vietos. Saugomose teritorijose ir dideliems prūdams reikalavimai griežtesni. Prieš darbus pasitikrinkite savivaldybėje.</p></details>
+<details><summary>Kur dėsite iškastą žemę?</summary><p>Galiu paskleisti sklype, suformuoti pylimą arba kalniuką. Jei vietos nėra, tariamės dėl išvežimo.</p></details>
+<details><summary>Ką paruošti prieš atvykstant?</summary><p>Reikia privažiavimo sunkiai technikai. Taip pat pažymėkite, kur eina kabeliai, vamzdžiai ir drenažas.</p></details></div></div></section>
+<section class="lay" id="uzklausa"><div><div><h2>Papasakokite, ką reikia iškasti</h2><a class="tel" href="tel:+37060000000">+370 600 00000</a><p>Numeris pavyzdinis, bus pakeistas tikru.</p></div>
+<form id="form"><div><label for="nm">Vardas</label><input id="nm" autocomplete="given-name" required></div><div><label for="ph">Telefonas</label><input id="ph" type="tel" autocomplete="tel" required></div>
+<div><label for="wh">Kur yra sklypas</label><input id="wh" placeholder="Rajonas, kaimas"></div><div><label for="jb">Koks darbas</label><select id="jb"><option>Naujas prūdas</option><option>Seno prūdo valymas</option><option>Žemės lyginimas</option><option>Gerbūvis</option><option>Kita</option></select></div>
+<div class="f"><label for="tx">Aprašymas</label><textarea id="tx"></textarea></div><button class="btn f">Siųsti užklausą</button><p id="msg" class="f" role="status"></p></form></div></section>
+</main>
+<footer><span class="logo">Kasu prūdus</span><span>Svetainės juodraštis</span></footer>
+<script>
+{
+const $=i=>document.getElementById(i),nf=n=>n.toLocaleString('lt-LT');
+// Volume of a round pond with 1:2 banks
+const calc=()=>{const a=+$('ar').value,d=+$('gy').value,R=Math.sqrt(a*100/Math.PI),r=Math.max(0,R-2*d),V=Math.PI*d/3*(R*R+R*r+r*r),v=Math.round(V/50)*50;
+$('oa').textContent=a+(a>9?' arų':' arai');$('og').textContent=nf(d)+' m';$('vol').textContent=`Iškasti reikės apie ${nf(v)} m³ žemės. Paskleista 20 cm sluoksniu ji užimtų apie ${nf(Math.round(v/20))} arų. Skaičiuota apytiksliai.`;return{a,d}};
+calc();for(const i of['ar','gy'])$(i).addEventListener('input',calc);
+$('take').addEventListener('click',()=>{const{a,d}=calc();$('jb').value='Naujas prūdas';$('tx').value=`Noriu maždaug ${a} arų prūdo, ${nf(d)} m gylio.`});
+$('form').addEventListener('submit',e=>{e.preventDefault();$('msg').textContent='Tai svetainės juodraštis, todėl užklausa neišsiųsta.'});
+let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
+document.querySelectorAll('.lay').forEach((l,n)=>{const c=getComputedStyle(l).backgroundColor;let p='M0 46V'+(20+r()*14|0);for(let x=0;x<1200;x+=100)p+=`Q${x+50} ${r()*44|0} ${x+100} ${16+r()*18|0}`;
+l.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path fill="${c}" d="${p}V46z"/></svg>`);
+if(n&&n<4){let g='';for(let i=0;i<9;i++){const x=r()*100,w=14+r()*44;g+=`<ellipse cx="${x}%" cy="${84+r()*14}%" rx="${w}" ry="${w*.6}" fill="${['#fff','#000'][i%2]}" opacity=".13"/>`}l.insertAdjacentHTML('afterbegin',`<svg class="st" aria-hidden="true">${g}</svg>`)}});
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+// Units are metres. One block of ground, cut open at the front so the depth of the pond is visible.
+const $=i=>document.getElementById(i),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)'),steps=[...document.querySelectorAll('.step')],story=$('pradzia');
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=(v,a,b)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)},mix=(a,b,t)=>a+(b-a)*t;
+let seed=5;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const off=m=>{console.warn('3D is off:',m);root.classList.remove('is-3d','js');root.classList.add('no-3d')};
+try{
+const T=await import('three'),{RoundedBoxGeometry}=await import('three/addons/geometries/RoundedBoxGeometry.js'),{RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const canvas=$('c'),small=innerWidth<760,R=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+R.toneMapping=T.NeutralToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(24,1,5,400);scene.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
+const sun=new T.DirectionalLight('#fff3d6',2.9);sun.position.set(-34,46,30);sun.castShadow=true;sun.shadow.mapSize.setScalar(small?1024:2048);Object.assign(sun.shadow.camera,{left:-42,right:42,top:34,bottom:-34,near:1,far:130});sun.shadow.normalBias=.12;sun.shadow.bias=-.0004;scene.add(sun,new T.HemisphereLight('#bfe8ff','#6b7a3a',.7));
+const W=62,D=36,H=8,FR=D/2,world=new T.Group();scene.add(world);
+const mat=(c,r=.7,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,...o});
+const add=(g,geo,m,x=0,y=0,z=0,sh=true)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=sh;g.add(o);return o};
+const box=(x,y,z,r=.12)=>new RoundedBoxGeometry(x,y,z,2,r);
+
+// ---- ground ----
+const S={ar:8,gy:3,dig:.25,shape:0,heap:.2,wet:0,green:0};let geo={};
+const pond=()=>{const r=Math.sqrt(S.ar*100/Math.PI),rx=r*1.18,rz=r*.85,cz=FR-rz*.28;const th=.8,ex=Math.cos(th)*(rx+5.2),ez=cz-Math.sin(th)*(rz+5.2),f=Math.atan2(-(cz-ez),-ex*.8),hx=ex+Math.cos(f+1.75)*8.6,hz=ez-Math.sin(f+1.75)*8.6;geo={r,rx,rz,cz,ex,ez,f,hx,hz}};pond();
+const rim=(x,z)=>{const u=x/geo.rx,v=(z-geo.cz)/geo.rz,a=Math.atan2(v,u);return Math.hypot(u,v)/(1+.045*Math.sin(a*3+1)+.03*Math.sin(a*5+2.4))};
+const wav=(x,z)=>Math.sin(x*.21+1)*Math.cos(z*.24)*.16+Math.sin(x*.07+z*.1)*.2;
+const rough=(x,z)=>{x+=Math.sin(z*.53)*1.7;z+=Math.sin(x*.41+2)*1.9;return Math.sin(x*.83+z*.31)*Math.sin(z*1.07-x*.23)*.55+Math.sin(x*2.1)*Math.sin(z*1.7)*.18};
+const high=(x,z)=>{const q=rim(x,z),d=(1-q)*geo.r;let y=wav(x,z)*sm(q,.9,1.5);if(d>0)y-=Math.min(S.gy*S.dig*(1+rough(x,z)*.16*(1-S.shape)),d/mix(.85,2,S.shape));
+ const h=Math.hypot(x-geo.hx,z-geo.hz);if(h<7)y+=S.heap*4.4*Math.pow(cl(1-h/7),1.15)*(1+rough(x,z)*.12);return y};
+const NX=small?120:170,NZ=small?74:104,top=new T.PlaneGeometry(W,D,NX,NZ).rotateX(-Math.PI/2),tp=top.attributes.position,tc=new T.BufferAttribute(new Float32Array(tp.count*3),3);top.setAttribute('color',tc);
+const C=h=>new T.Color(h),g1=C('#63b03a'),g2=C('#4b962c'),so=C('#4a2d1b'),cy=C('#c4783d'),cd=C('#a9643a'),md=C('#6b5a3c'),tmp=new T.Color(),noise=new Float32Array(tp.count).map(()=>rnd());
+const ground=new T.Mesh(top,new T.MeshStandardMaterial({vertexColors:true,roughness:.95}));ground.receiveShadow=ground.castShadow=true;world.add(ground);
+// strata picture for the cut faces
+const cv=document.createElement('canvas');cv.width=1240;cv.height=260;{const g=cv.getContext('2d'),k=20,lay=(c,y,a)=>{g.fillStyle=c;g.beginPath();g.moveTo(0,260);for(let x=0;x<=1240;x+=10)g.lineTo(x,y*k+Math.sin(x*.012+y)*a+Math.sin(x*.031+y*3)*a*.5);g.lineTo(1240,260);g.fill()};
+g.fillStyle='#4a2d1b';g.fillRect(0,0,1240,260);lay('#c97c40',3.9,5);lay('#b86a35',6.3,7);lay('#d9b072',8.2,8);lay('#8f8778',10.6,6);
+for(let i=0;i<420;i++){const y=rnd()*260,b=y/20>7.8;g.fillStyle=rnd()<.5?'rgba(255,255,255,.16)':'rgba(30,14,6,.2)';g.beginPath();g.ellipse(rnd()*1240,y,(b?2:1)+rnd()*(b?9:3),(b?1.5:1)+rnd()*(b?6:2),rnd()*3,0,7);g.fill()}}
+const strata=new T.CanvasTexture(cv);strata.colorSpace=T.SRGBColorSpace;strata.wrapS=T.RepeatWrapping;strata.anisotropy=8;
+const wallM=new T.MeshStandardMaterial({map:strata,roughness:.95,side:T.DoubleSide});
+// texture height 13 m: 3 m above ground zero, 10 m below
+const wall=(n,at,nx,nz)=>{const g=new T.BufferGeometry(),p=new Float32Array((n+1)*6),u=new Float32Array((n+1)*4),q=new Float32Array((n+1)*6),ix=[];for(let i=0;i<=n;i++){q.set([nx,0,nz,nx,0,nz],i*6);if(i<n)ix.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2)}g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(q,3));g.setAttribute('uv',new T.BufferAttribute(u,2));g.setIndex(ix);
+ const m=new T.Mesh(g,wallM);m.frustumCulled=false;m.receiveShadow=true;world.add(m);return()=>{for(let i=0;i<=n;i++){const[x,z,s]=at(i/n),y=high(x,z);p.set([x,y,z,x,-H,z],i*6);u.set([s/W,(y+10)/13,s/W,(10-H)/13],i*4)}g.attributes.position.needsUpdate=g.attributes.uv.needsUpdate=true}};
+const walls=[wall(NX,t=>[(t-.5)*W,FR,t*W],0,1),wall(40,t=>[-W/2,(t-.5)*D,t*D],-1,0),wall(40,t=>[W/2,(t-.5)*D,t*D+9],1,0)];
+// ---- water ----
+const nc=document.createElement('canvas');nc.width=nc.height=256;{const g=nc.getContext('2d'),im=g.createImageData(256,256),h=(x,y)=>{let s=0;for(const[a,b,c,p]of[[2,1,.5,0],[-1,3,.35,2],[4,-3,.22,1],[-5,-4,.16,4],[7,5,.1,3]])s+=c*Math.sin((a*x+b*y)/256*6.2832+p);return s};for(let y=0;y<256;y++)for(let x=0;x<256;x++){const i=(y*256+x)*4;im.data[i]=128+(h(x-1,y)-h(x+1,y))*600;im.data[i+1]=128+(h(x,y-1)-h(x,y+1))*600;im.data[i+2]=255;im.data[i+3]=255}g.putImageData(im,0,0)}
+const rip=new T.CanvasTexture(nc);rip.wrapS=rip.wrapT=T.RepeatWrapping;rip.repeat.set(5,4);
+const water=new T.Mesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),new T.MeshPhysicalMaterial({color:'#1b8fc0',roughness:.12,metalness:.1,transparent:true,opacity:.86,normalMap:rip,normalScale:new T.Vector2(.35,.35),envMapIntensity:1.5}));water.receiveShadow=true;world.add(water);
+const WN=120,wg=new T.BufferGeometry(),wp=new Float32Array((WN+1)*6);{const ix=[];for(let i=0;i<WN;i++)ix.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2);wg.setIndex(ix);wg.setAttribute('position',new T.BufferAttribute(wp,3))}
+const cut=new T.Mesh(wg,new T.MeshBasicMaterial({color:'#2aa0d2',transparent:true,opacity:.74,side:T.DoubleSide,depthWrite:false}));cut.frustumCulled=false;cut.renderOrder=3;world.add(cut);
+// ---- plants ----
+const O=new T.Object3D(),GN=small?1500:3400,blades=new T.InstancedMesh(new T.ConeGeometry(.09,.75,3).translate(0,.3,0),new T.MeshStandardMaterial({roughness:.9}),GN),gp=[];
+for(let i=0;i<GN;i++){gp.push([(rnd()-.5)*(W-.6),(rnd()-.5)*(D-.6),rnd()*3,.6+rnd()*.8,rnd()]);blades.setColorAt(i,tmp.copy(g2).lerp(C('#9ccc4a'),rnd()*.75))}blades.receiveShadow=true;blades.frustumCulled=false;world.add(blades);
+const RN=170,reed=new T.InstancedMesh(new T.ConeGeometry(.07,2.5,4).translate(0,1.2,0),mat('#5d8f35',.9),RN),cat=new T.InstancedMesh(new T.CapsuleGeometry(.12,.5,3,8).translate(0,2.3,0),mat('#5b3319',.9),RN),rp=[];
+for(let i=0;i<RN;i++){const c=[2.5,3.6,-.5,1.75][i%4];rp.push([c+(rnd()-.5)*.5,.94+rnd()*.1,.7+rnd()*.6,(rnd()-.5)*.25,rnd()<.45])}reed.castShadow=cat.castShadow=true;reed.frustumCulled=cat.frustumCulled=false;world.add(reed,cat);
+const leaf=[mat('#7cc142',.9,{flatShading:true}),mat('#5da536',.9,{flatShading:true})],bark=mat('#f1efe8',.8),dark=mat('#2c2a28'),pine=mat('#2f7a45',.95,{flatShading:true});
+for(const[x,z,k,t]of[[-28,-15,1.1,0],[-23.5,-16,.9,0],[-26.5,-10.5,.8,1],[-12,-16.3,1,1],[-7.5,-15.8,.75,0],[4,-16.4,1.05,0],[8.5,-16,.85,1],[27.5,-15.5,1.15,1],[23.5,-16.3,.9,0],[28.8,-10,.75,0]]){const g=new T.Group();g.position.set(x,0,z);g.scale.setScalar(k);
+ if(t){for(let i=0;i<4;i++)add(g,new T.ConeGeometry(2.1-i*.42,2.6,9),pine,0,2+i*1.45,0);add(g,new T.CylinderGeometry(.22,.3,1.4,7),mat('#5b3c26'),0,.6,0)}
+ else{add(g,new T.CylinderGeometry(.13,.22,5,7),bark,0,2.4,0);for(let i=0;i<4;i++)add(g,new T.BoxGeometry(.32,.09,.3),dark,0,.8+i*.75,.02);for(const[a,b,c,r]of[[0,6,0,1.7],[-.9,4.8,.3,1.25],[.95,5,-.2,1.3],[.1,7.3,.1,1.1]])add(g,new T.IcosahedronGeometry(r,1),leaf[i4(a)],a,b,c)}world.add(g)}
+function i4(a){return a>0?1:0}
+{const g=new T.Group(),wood=mat('#b5723c',.85),roof=mat('#a8361f',.8),wh=mat('#fff',.6),gl=mat('#26404c',.2);g.position.set(-18.2,0,-14);g.rotation.y=.12;add(g,new T.BoxGeometry(6.6,3,4.2),wood,0,1.5,0);for(let i=0;i<5;i++)add(g,new T.BoxGeometry(6.66,.05,4.26),mat('#8d5429'),0,.5+i*.52,0,false);
+ const s=new T.Shape([[-2.7,0],[2.7,0],[0,2.5]].map(p=>new T.Vector2(...p)));const rf=new T.ExtrudeGeometry(s,{depth:7.4,bevelEnabled:false}).translate(0,0,-3.7).rotateY(Math.PI/2);add(g,rf,roof,0,2.95,0);add(g,new T.BoxGeometry(.7,1.7,.7),mat('#c9c2b5'),1.7,5,-.4);
+ for(const x of[-2.1,.4]){add(g,new T.BoxGeometry(1.25,1.25,.1),wh,x,1.7,2.12);add(g,new T.BoxGeometry(1,1,.12),gl,x,1.7,2.13)}add(g,new T.BoxGeometry(1,2,.12),wh,2.4,1,2.12);world.add(g)}
+// jetty with a person for scale
+const jet=new T.Group();{const w=mat('#c08a52',.8);for(let i=0;i<9;i++)add(jet,box(.55,.12,1.9,.03),w,i*.6,.55,0);for(const x of[.2,2.6,4.8])for(const z of[-.8,.8])add(jet,new T.CylinderGeometry(.09,.09,3,7),w,x,-.8,z);
+const p=new T.Group();p.position.set(4,.6,0);add(p,new T.CapsuleGeometry(.24,.55,4,10),mat('#e5482f'),0,1.15,0);for(const z of[-.13,.13])add(p,new T.CapsuleGeometry(.11,.6,3,8),mat('#22324a'),0,.42,z);add(p,new T.SphereGeometry(.19,14,12),mat('#f0c39c'),0,1.75,0);add(p,new T.SphereGeometry(.2,14,8,0,7,0,1.6),mat('#ffc41f'),0,1.79,0);const rod=add(p,new T.CylinderGeometry(.018,.03,3.6,5),dark,1.4,1.9,.2);rod.rotation.z=-1.05;jet.add(p)}world.add(jet);
+const ducks=[0,1].map(i=>{const g=new T.Group(),b=mat(i?'#8a6747':'#cfc8ba',.8);const o=add(g,new T.SphereGeometry(.5,16,12),b,0,.22,0);o.scale.set(1.25,.68,.8);add(g,new T.SphereGeometry(.24,14,12),i?b:mat('#1f6b48',.5),.58,.72,0);add(g,new T.ConeGeometry(.1,.32,8).rotateZ(-Math.PI/2),mat('#f2a31b'),.9,.68,0);add(g,new T.ConeGeometry(.2,.5,8).rotateZ(1.1),b,-.65,.38,0);g.scale.setScalar(1.25);world.add(g);return g});
+const fish=[0,1,2].map(i=>{const g=new T.Group(),m=new T.MeshBasicMaterial({transparent:true,color:['#ff8a2a','#ffd15a','#ff6a3c'][i]});const o=add(g,new T.SphereGeometry(.42,14,10),m,0,0,0,false);o.scale.set(1.35,.62,.3);const t=add(g,new T.ConeGeometry(.33,.5,4).rotateZ(-Math.PI/2),m,-.68,0,0,false);t.scale.z=.2;add(g,new T.SphereGeometry(.06,8,8),new T.MeshBasicMaterial({color:'#10241a'}),.34,.06,.12,false);g.traverse(o=>o.renderOrder=5);world.add(g);return g});
+// ---- excavator ----
+const ex=new T.Group(),up=new T.Group(),boom=new T.Group(),stick=new T.Group(),buck=new T.Group(),Y=mat('#ffb800',.38,{metalness:.05}),K=mat('#23262b',.65),GR=mat('#5b6068',.4,{metalness:.5}),GL=mat('#16323f',.08,{metalness:.3});
+for(const z of[-1.25,1.25]){add(ex,box(4.4,.95,.7,.45),K,0,.5,z);for(let i=0;i<5;i++)add(ex,new T.CylinderGeometry(.27,.27,.76,14).rotateX(Math.PI/2),GR,-1.5+i*.75,.45,z);for(let i=0;i<15;i++){add(ex,new T.BoxGeometry(.12,.1,.74),GR,-1.75+i*.25,.99,z,false)}}
+add(ex,box(2.4,.5,2,.1),K,0,.75,0);add(ex,new T.CylinderGeometry(.85,.85,.3,20),K,0,1.1,0);up.position.y=1.2;ex.add(up);
+add(up,box(3.9,.35,2.7,.1),K,-.3,.15,0);add(up,box(2.3,1.15,2.65,.2),Y,-1.05,.85,0);add(up,box(.75,1.35,2.6,.25),Y,-2.05,.8,0);add(up,box(1.5,.7,1,.12),Y,.85,.6,-.8);add(up,new T.CylinderGeometry(.09,.09,.7,8),K,-1.3,1.7,-.7);
+add(up,box(1.6,2,1.15,.18),Y,.75,1.35,.72);add(up,box(1.3,1.1,1.19,.1),GL,.78,1.65,.72);add(up,box(.12,1.35,.9,.04),GL,1.53,1.5,.72);add(up,box(1.75,.14,1.25,.06),Y,.75,2.38,.72);add(up,box(.09,1.15,1.2,.03),Y,.55,1.65,.72);
+const shp=(pts,w)=>new T.ExtrudeGeometry(new T.Shape(pts.map(p=>new T.Vector2(...p))),{depth:w,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:2}).translate(0,0,-w/2),L1=5.2,L2=2.9;
+boom.position.set(1.05,.75,-.25);up.add(boom);add(boom,shp([[-.2,-.22],[2.2,.75],[5.3,-.18],[5.3,.2],[2.5,1.35],[1.7,1.3],[-.25,.25]],.5),Y);
+stick.position.set(L1,0,0);boom.add(stick);add(stick,shp([[-.9,.12],[-.75,.42],[.3,.42],[L2+.1,.14],[L2+.1,-.12],[0,-.25]],.38),Y);
+const ram=(g,x,y,x2,y2,r=.1)=>{const l=Math.hypot(x2-x,y2-y),o=add(g,new T.CylinderGeometry(r,r,l,10),GR,(x+x2)/2,(y+y2)/2,0);o.rotation.z=Math.atan2(y2-y,x2-x)-Math.PI/2};ram(boom,2.3,1.5,4.5,.75);ram(stick,-.6,.62,1.9,.55,.08);
+buck.position.set(L2,0,0);stick.add(buck);add(buck,shp([[-.2,.2],[.35,.3],[1.25,-.1],[1.5,-.75],[1.3,-.85],[1,-.3],[.3,0],[-.1,-.8],[-.35,-.75]],1.15),K);for(const z of[-.45,-.15,.15,.45])add(buck,box(.12,.35,.12,.03),GR,1.45,-.95,z);
+const load=add(buck,new T.IcosahedronGeometry(.62,1),mat('#5a3820',1,{flatShading:true}),.55,-.5,0);load.scale.set(1,.7,.9);ex.scale.setScalar(1.3);world.add(ex);
+// yaw, reach, height, bucket angle, load
+const cyc=[[0,0,6.4,-1.6,-1.5,0],[.16,0,6.3,-3.2,-1.7,0],[.34,0,3.7,-3.3,-3,1],[.46,0,4.4,1,-3.2,1],[.64,1.75,5.4,2.1,-3.1,1],[.73,1.75,5.8,2,-1.3,0],[.8,1.75,5.6,2.1,-1.2,0],[.95,0,6.2,.2,-1.4,0],[1,0,6.4,-1.6,-1.5,0]],pose=[1.75,4.2,-1.7,-2.2,0],now=pose.slice();
+const dig=t=>{t%=1;let i=1;while(cyc[i][0]<t)i++;const a=cyc[i-1],b=cyc[i],k=sm(t,a[0],b[0]);return a.slice(1).map((v,n)=>mix(v,b[n+1],k))};
+const arm=()=>{const[yaw,x,y,b,l]=now;up.rotation.y=yaw;const d=cl(Math.hypot(x,y),L1-L2+.3,L1+L2-.15),a=Math.atan2(y,x)+Math.acos(cl((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1)),k=d/Math.hypot(x,y),s=Math.atan2(y*k-L1*Math.sin(a),x*k-L1*Math.cos(a));boom.rotation.z=a;stick.rotation.z=s-a;buck.rotation.z=b-s+.6;load.scale.setScalar(Math.max(.001,l))};
+
+// ---- rebuild when the pond changes ----
+let level=0;
+const build=()=>{pond();const{rx,rz,cz}=geo,bare=S.dig>.05?1-S.green:0;
+ for(let i=0;i<tp.count;i++){const x=tp.getX(i),z=tp.getZ(i),y=high(x,z);tp.setY(i,y);const q=rim(x,z),dh=Math.hypot(x-geo.hx,z-geo.hz);
+  tmp.copy(g1).lerp(g2,noise[i]*.7);if(q<1.32||dh<8){const m=Math.max(sm(1.3-q,0,.2)*mix(.55,1,S.shape),sm(7.6-dh,0,1.4)*Math.max(S.heap>.05?1:0,.8*S.shape))*bare;tmp.lerp(so,m*(.85+noise[i]*.15))}
+  const w=-y;if(q<1&&w>.12){tmp.lerp(so,sm(w,.12,.4));tmp.lerp(cy,sm(w,.5,1.5)*(.8+noise[i]*.2));tmp.lerp(cd,sm(w,1.9,2.8)*(.6+noise[i]*.3));if(S.wet>0)tmp.lerp(md,.45*S.wet)}tc.setXYZ(i,tmp.r,tmp.g,tmp.b)}
+ tp.needsUpdate=tc.needsUpdate=true;top.computeVertexNormals();walls.forEach(f=>f());
+ level=mix(-S.gy-.1,-.42,S.wet);const z0=cz-rz*1.08;water.visible=cut.visible=S.wet>.01;water.scale.set(rx*2.16,1,FR-z0);water.position.set(0,level,(FR+z0)/2);
+ for(let i=0;i<=WN;i++){const x=(i/WN-.5)*rx*2.16,y=Math.min(level,high(x,FR));wp.set([x,level,FR+.02,x,y,FR+.02],i*6)}wg.attributes.position.needsUpdate=true;
+ for(let i=0;i<GN;i++){const[x,z,r,k,n]=gp[i],q=rim(x,z),dh=Math.hypot(x-geo.hx,z-geo.hz);let s=k*sm(q,1,1.07);if(q<1.3||dh<7.4)s*=Math.max(1-bare,q>1.12&&dh>7.4&&S.shape<.3?.8:0);O.position.set(x,s>.01?high(x,z):-3,z);O.rotation.set(0,r,(n-.5)*.4);O.scale.setScalar(Math.max(s,.001));O.updateMatrix();blades.setMatrixAt(i,O.matrix)}blades.instanceMatrix.needsUpdate=true;
+ for(let i=0;i<RN;i++){const[a,q,k,l,h]=rp[i],x=Math.cos(a)*rx*q,z=cz-Math.sin(a)*rz*q,s=k*sm(S.green,.25,1);O.position.set(x,Math.max(high(x,z),-.9)-.05,z);O.rotation.set(l,a,l);O.scale.setScalar(z>FR-.4?.001:Math.max(s,.001));O.updateMatrix();reed.setMatrixAt(i,O.matrix);if(!h)O.scale.setScalar(.001),O.updateMatrix();cat.setMatrixAt(i,O.matrix)}reed.instanceMatrix.needsUpdate=cat.instanceMatrix.needsUpdate=true;
+ const js=sm(S.green,.5,1),jx=-rx*.93;jet.visible=js>.01;jet.scale.setScalar(Math.max(js,.001));jet.position.set(jx-.9,-.25,cz-rz*.12);
+ ex.position.set(geo.ex,high(geo.ex,geo.ez),geo.ez);ex.rotation.y=geo.f};
+// ---- camera ----
+let vw=1,vh=1,ratio=Math.min(devicePixelRatio||1,small?1.75:2),dirty=true,key='',az=.16,taz=0,drag=null,ptr=0;
+const fit=()=>{vw=canvas.clientWidth||innerWidth;vh=canvas.clientHeight||innerHeight;R.setPixelRatio(ratio);R.setSize(vw,vh,false);cam.aspect=vw/vh;dirty=true;key=''};
+const tan=Math.tan(12*Math.PI/180),look=new T.Vector3(),v3=new T.Vector3();
+const view=(q,ease)=>{const n=vw<760,near=sm(q,.3,1)*(1-sm(q,1.5,2.3)),wide=n?mix(47,42,near):mix(70,60,near),dist=Math.min(wide/(2*tan*cam.aspect),n?1e3:260),tall=2*tan*dist;
+ az+=((n?.12:.16)+taz+ptr*.12-az)*ease;const el=mix(.44,.5,near);look.set(mix(n?4:0,n?7:4,near),-2.5,mix(1,0,near));
+ cam.position.set(look.x+Math.sin(az)*Math.cos(el)*dist,look.y+Math.sin(el)*dist,look.z+Math.cos(az)*Math.cos(el)*dist);cam.lookAt(look);
+ // move the block down so the text has the sky
+ const room=n?.27:.22;cam.setViewOffset(vw,vh,0,-vh*mix(room,room-.02,near),vw,vh);cam.updateProjectionMatrix();void tall};
+canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,taz]});addEventListener('pointermove',e=>{if(drag){taz=cl(drag[1]-(e.clientX-drag[0])/vw*2.2,-.75,.75);dirty=true}else if(e.pointerType!='touch')ptr=-(e.clientX/vw*2-1)},{passive:true});for(const n of['pointerup','pointercancel'])addEventListener(n,()=>drag=null);
+let on=0,qs=null,ar=8,gy=3;const put=(el,p,dx,dy)=>{v3.copy(p).project(cam);el.style.transform=`translate(${(v3.x+1)/2*vw+dx}px,${(1-v3.y)/2*vh+dy}px)`},pt=new T.Vector3();
+function step(dt,time,still){
+ const s=cl(-story.getBoundingClientRect().top/vh,0,4),i=Math.floor(s),goal=Math.min(4,i+sm(s-i,.22,.8)),ease=still?1:1-Math.exp(-dt*5);qs=qs===null||still?goal:qs+(goal-qs)*ease;const q=qs,n=cl(Math.round(goal),0,4);
+ if(n!=on){steps[on].classList.remove('on');steps[n].classList.add('on');on=n}root.classList.toggle('dim',q>3.75);
+ const pl=sm(q,3.1,3.6);ar+=(mix(8,+$('ar').value,pl)-ar)*ease;gy+=(mix(3,+$('gy').value,pl)-gy)*ease;
+ Object.assign(S,{ar,gy,dig:mix(.3,1,sm(q,.1,1.35)),shape:sm(q,1.2,2),heap:mix(.35,1,sm(q,.1,1.1))*(1-sm(q,1.35,2.05)),wet:sm(q,2.1,3),green:sm(q,2.2,3)});
+ const k=Object.values(S).map(v=>v.toFixed(3)).join();if(k!=key){key=k;build()}
+ const work=!still&&q<1.7?dig(time/6.5):q<1.7?cyc[4].slice(1):pose,e2=still?1:1-Math.exp(-dt*(q<1.7?9:2.5));if(q<1.7&&!still){work[2]=Math.max(work[2],-1.9-S.gy*S.dig*.7)}for(let a=0;a<5;a++)now[a]+=(work[a]-now[a])*e2;arm();
+ rip.offset.set(time*.012,time*.018);const{rx,rz,cz}=geo;
+ ducks.forEach((d,j)=>{const a=time*.09+j*.5+1.1,r=.5;d.position.set(Math.cos(a)*rx*r,level+.03+Math.sin(time*1.5+j)*.03,cz-rz*.3+Math.sin(a)*rz*.3);d.rotation.y=-a-Math.PI/2;d.visible=S.green>.6});
+ fish.forEach((f,j)=>{const a=time*(.16+j*.04)+j*2.1,w=rx*.42;f.position.set(Math.sin(a)*w,mix(level,-S.gy,.4+j*.17)+Math.sin(time+j)*.1,FR+.12);f.scale.set(Math.cos(a)>0?1:-1,1,1);f.visible=S.wet>.85});
+ view(q,still?1:ease);R.render(scene,cam);
+ if(q>3.7){put($('td'),pt.set(rx*.12,-S.gy,FR),0,-38);$('td').textContent=(+$('gy').value).toLocaleString('lt-LT')+' m gylio';put($('tw'),pt.set(-rx*.3,-S.gy,FR),-60,16);$('tw').textContent='apie '+Math.round(rx*2)+' m pločio'}}
+let dead=false,last=0,time=1.2,slow=0,seen=0,vis=true;canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();dead=true;off('context lost')});
+new ResizeObserver(fit).observe(canvas);fit();new IntersectionObserver(([e])=>{vis=e.isIntersecting},{rootMargin:'50px'}).observe(canvas);
+addEventListener('scroll',()=>dirty=true,{passive:true});for(const i of['ar','gy'])$(i).addEventListener('input',()=>dirty=true);
+const loop=t=>{if(dead)return;requestAnimationFrame(loop);if(document.hidden||!vis){last=0;return}const ms=last?t-last:16;last=t;const dt=Math.min(ms/1000,.1);if(calm.matches){if(dirty){dirty=false;step(1,time,true)}return}time+=dt;step(dt,time,false);
+ if(++seen>40&&ms<250){slow=ms>24?slow+1:Math.max(0,slow-.5);if(slow>30&&ratio>.8){ratio=Math.max(.8,ratio*.8);slow=0;seen=0;fit()}}};
+step(1,time,calm.matches);root.classList.add('is-3d');requestAnimationFrame(loop);
+}catch(e){off(e.message)}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
