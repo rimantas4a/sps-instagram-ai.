@@ -24,11 +24,11 @@ header{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items
 header a:not(.logo):not(.btn){font-weight:700;text-decoration:none;padding:10px 0}header a:not(.logo):not(.btn):hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 header .btn{min-height:46px;background:var(--ink);color:#fff}header .btn:hover{background:#24493a}
 
-.story{position:relative;height:570vh;background:linear-gradient(#7dcdf2,#c9edfb)}
+.story{position:relative;height:325vh;background:linear-gradient(#7dcdf2,#c9edfb)}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #c{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s;touch-action:pan-y;cursor:grab}
 .is-3d #c{opacity:1}
-.step{position:absolute;left:max(4vw,18px);right:max(4vw,18px);top:92px;display:flex;justify-content:space-between;gap:20px 60px;align-items:flex-start;transition:opacity .3s,transform .3s,visibility .3s;pointer-events:none}
+.step{position:absolute;left:max(4vw,18px);right:max(4vw,18px);top:92px;display:flex;justify-content:space-between;gap:20px 60px;align-items:flex-start;transition:opacity .18s,transform .18s,visibility .18s;pointer-events:none}
 .step>*{pointer-events:auto}.step p{font-size:clamp(18px,1.55vw,23px);line-height:1.4;font-weight:500;max-width:25em}
 .step .side{padding-top:14px;display:grid;gap:18px;justify-items:start;flex:0 1 420px}
 .step h1,.step h2{flex:0 1 auto;max-width:9.5em}
@@ -72,7 +72,7 @@ footer{background:#08405b;color:#fff;padding:26px max(6vw,18px);display:flex;fle
 <header><a class="logo" href="#pradzia">Kasu prūdus</a><a href="#darbai">Darbai</a><a href="#planuoti">Prūdo dydis</a><a href="#klausimai">Klausimai</a><a class="btn" href="#uzklausa">Susisiekti</a></header>
 <main>
 <section class="story" id="pradzia">
-<div class="a" id="planuoti" style="top:430vh"></div>
+<div class="a" id="planuoti" style="top:208vh"></div>
 <div class="pin">
 <canvas id="c" role="img" aria-label="Ekskavatorius kasa prūdą, matomą žemės pjūvyje"></canvas>
 <svg class="still" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#5aa53b" d="M0 130h1200v60H0z"/><path fill="#3a2417" d="M0 150h1200v270H0z"/><path fill="#d07a3c" d="M0 200h1200v220H0z"/><path fill="#b9955d" d="M0 340h1200v80H0z"/><path fill="#1c86b8" d="M260 165h680L800 300H400z"/><path fill="#7fd0ee" d="M260 160h680l-10 14H270z"/></svg>
@@ -141,7 +141,7 @@ const wav=(x,z)=>Math.sin(x*.21+1)*Math.cos(z*.24)*.16+Math.sin(x*.07+z*.1)*.2;
 const rough=(x,z)=>{x+=Math.sin(z*.53)*1.7;z+=Math.sin(x*.41+2)*1.9;return Math.sin(x*.83+z*.31)*Math.sin(z*1.07-x*.23)*.55+Math.sin(x*2.1)*Math.sin(z*1.7)*.18};
 const high=(x,z)=>{const q=rim(x,z),d=(1-q)*geo.r;let y=wav(x,z)*sm(q,.9,1.5);if(d>0)y-=Math.min(S.gy*S.dig*(1+rough(x,z)*.16*(1-S.shape)),d/mix(.85,2,S.shape));
  const h=Math.hypot(x-geo.hx,z-geo.hz);if(h<7)y+=S.heap*4.4*Math.pow(cl(1-h/7),1.15)*(1+rough(x,z)*.12);return y};
-const NX=small?120:170,NZ=small?74:104,top=new T.PlaneGeometry(W,D,NX,NZ).rotateX(-Math.PI/2),tp=top.attributes.position,tc=new T.BufferAttribute(new Float32Array(tp.count*3),3);top.setAttribute('color',tc);
+const NX=small?90:150,NZ=small?54:92,top=new T.PlaneGeometry(W,D,NX,NZ).rotateX(-Math.PI/2),tp=top.attributes.position,tc=new T.BufferAttribute(new Float32Array(tp.count*3),3);top.setAttribute('color',tc);
 const C=h=>new T.Color(h),g1=C('#63b03a'),g2=C('#4b962c'),so=C('#4a2d1b'),cy=C('#c4783d'),cd=C('#a9643a'),md=C('#6b5a3c'),tmp=new T.Color(),noise=new Float32Array(tp.count).map(()=>rnd());
 const ground=new T.Mesh(top,new T.MeshStandardMaterial({vertexColors:true,roughness:.95}));ground.receiveShadow=ground.castShadow=true;world.add(ground);
 // strata picture for the cut faces
@@ -161,7 +161,7 @@ const water=new T.Mesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),new T.MeshPh
 const WN=120,wg=new T.BufferGeometry(),wp=new Float32Array((WN+1)*6);{const ix=[];for(let i=0;i<WN;i++)ix.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2);wg.setIndex(ix);wg.setAttribute('position',new T.BufferAttribute(wp,3))}
 const cut=new T.Mesh(wg,new T.MeshBasicMaterial({color:'#2aa0d2',transparent:true,opacity:.74,side:T.DoubleSide,depthWrite:false}));cut.frustumCulled=false;cut.renderOrder=3;world.add(cut);
 // ---- plants ----
-const O=new T.Object3D(),GN=small?1500:3400,blades=new T.InstancedMesh(new T.ConeGeometry(.09,.75,3).translate(0,.3,0),new T.MeshStandardMaterial({roughness:.9}),GN),gp=[];
+const O=new T.Object3D(),GN=small?1000:2800,blades=new T.InstancedMesh(new T.ConeGeometry(.09,.75,3).translate(0,.3,0),new T.MeshStandardMaterial({roughness:.9}),GN),gp=[];
 for(let i=0;i<GN;i++){gp.push([(rnd()-.5)*(W-.6),(rnd()-.5)*(D-.6),rnd()*3,.6+rnd()*.8,rnd()]);blades.setColorAt(i,tmp.copy(g2).lerp(C('#9ccc4a'),rnd()*.75))}blades.receiveShadow=true;blades.frustumCulled=false;world.add(blades);
 const RN=170,reed=new T.InstancedMesh(new T.ConeGeometry(.07,2.5,4).translate(0,1.2,0),mat('#5d8f35',.9),RN),cat=new T.InstancedMesh(new T.CapsuleGeometry(.12,.5,3,8).translate(0,2.3,0),mat('#5b3319',.9),RN),rp=[];
 for(let i=0;i<RN;i++){const c=[2.5,3.6,-.5,1.75][i%4];rp.push([c+(rnd()-.5)*.5,.94+rnd()*.1,.7+rnd()*.6,(rnd()-.5)*.25,rnd()<.45])}reed.castShadow=cat.castShadow=true;reed.frustumCulled=cat.frustumCulled=false;world.add(reed,cat);
@@ -197,14 +197,14 @@ const arm=()=>{const[yaw,x,y,b,l]=now;up.rotation.y=yaw;const d=cl(Math.hypot(x,
 
 // ---- rebuild when the pond changes ----
 let level=0;
-const build=()=>{pond();const{rx,rz,cz}=geo,bare=S.dig>.05?1-S.green:0;
+const build=all=>{pond();const{rx,rz,cz}=geo,bare=S.dig>.05?1-S.green:0;
  for(let i=0;i<tp.count;i++){const x=tp.getX(i),z=tp.getZ(i),y=high(x,z);tp.setY(i,y);const q=rim(x,z),dh=Math.hypot(x-geo.hx,z-geo.hz);
   tmp.copy(g1).lerp(g2,noise[i]*.7);if(q<1.32||dh<8){const m=Math.max(sm(1.3-q,0,.2)*mix(.55,1,S.shape),sm(7.6-dh,0,1.4)*Math.max(S.heap>.05?1:0,.8*S.shape))*bare;tmp.lerp(so,m*(.85+noise[i]*.15))}
   const w=-y;if(q<1&&w>.12){tmp.lerp(so,sm(w,.12,.4));tmp.lerp(cy,sm(w,.5,1.5)*(.8+noise[i]*.2));tmp.lerp(cd,sm(w,1.9,2.8)*(.6+noise[i]*.3));if(S.wet>0)tmp.lerp(md,.45*S.wet)}tc.setXYZ(i,tmp.r,tmp.g,tmp.b)}
  tp.needsUpdate=tc.needsUpdate=true;top.computeVertexNormals();walls.forEach(f=>f());
  level=mix(-S.gy-.1,-.42,S.wet);const z0=cz-rz*1.08;water.visible=cut.visible=S.wet>.01;water.scale.set(rx*2.16,1,FR-z0);water.position.set(0,level,(FR+z0)/2);
  for(let i=0;i<=WN;i++){const x=(i/WN-.5)*rx*2.16,y=Math.min(level,high(x,FR));wp.set([x,level,FR+.02,x,y,FR+.02],i*6)}wg.attributes.position.needsUpdate=true;
- for(let i=0;i<GN;i++){const[x,z,r,k,n]=gp[i],q=rim(x,z),dh=Math.hypot(x-geo.hx,z-geo.hz);let s=k*sm(q,1,1.07);if(q<1.3||dh<7.4)s*=Math.max(1-bare,q>1.12&&dh>7.4&&S.shape<.3?.8:0);O.position.set(x,s>.01?high(x,z):-3,z);O.rotation.set(0,r,(n-.5)*.4);O.scale.setScalar(Math.max(s,.001));O.updateMatrix();blades.setMatrixAt(i,O.matrix)}blades.instanceMatrix.needsUpdate=true;
+ if(all)for(let i=0;i<GN;i++){const[x,z,r,k,n]=gp[i],q=rim(x,z),dh=Math.hypot(x-geo.hx,z-geo.hz);let s=k*sm(q,1,1.07);if(q<1.3||dh<7.4)s*=Math.max(1-bare,q>1.12&&dh>7.4&&S.shape<.3?.8:0);O.position.set(x,s>.01?high(x,z):-3,z);O.rotation.set(0,r,(n-.5)*.4);O.scale.setScalar(Math.max(s,.001));O.updateMatrix();blades.setMatrixAt(i,O.matrix)}if(all)blades.instanceMatrix.needsUpdate=true;
  for(let i=0;i<RN;i++){const[a,q,k,l,h]=rp[i],x=Math.cos(a)*rx*q,z=cz-Math.sin(a)*rz*q,s=k*sm(S.green,.25,1);O.position.set(x,Math.max(high(x,z),-.9)-.05,z);O.rotation.set(l,a,l);O.scale.setScalar(z>FR-.4?.001:Math.max(s,.001));O.updateMatrix();reed.setMatrixAt(i,O.matrix);if(!h)O.scale.setScalar(.001),O.updateMatrix();cat.setMatrixAt(i,O.matrix)}reed.instanceMatrix.needsUpdate=cat.instanceMatrix.needsUpdate=true;
  const js=sm(S.green,.5,1),jx=-rx*.93;jet.visible=js>.01;jet.scale.setScalar(Math.max(js,.001));jet.position.set(jx-.9,-.25,cz-rz*.12);
  ex.position.set(geo.ex,high(geo.ex,geo.ez),geo.ez);ex.rotation.y=geo.f};
@@ -218,13 +218,13 @@ const view=(q,ease)=>{const n=vw<760,near=sm(q,.3,1)*(1-sm(q,1.5,2.3)),wide=n?mi
  // move the block down so the text has the sky
  const room=n?.27:.22;cam.setViewOffset(vw,vh,0,-vh*mix(room,room-.02,near),vw,vh);cam.updateProjectionMatrix();void tall};
 canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,taz]});addEventListener('pointermove',e=>{if(drag){taz=cl(drag[1]-(e.clientX-drag[0])/vw*2.2,-.75,.75);dirty=true}else if(e.pointerType!='touch')ptr=-(e.clientX/vw*2-1)},{passive:true});for(const n of['pointerup','pointercancel'])addEventListener(n,()=>drag=null);
-let on=0,qs=null,ar=8,gy=3;const put=(el,p,dx,dy)=>{v3.copy(p).project(cam);el.style.transform=`translate(${(v3.x+1)/2*vw+dx}px,${(1-v3.y)/2*vh+dy}px)`},pt=new T.Vector3();
+let nb=0,owed=false,on=0,qs=null,ar=8,gy=3;const put=(el,p,dx,dy)=>{v3.copy(p).project(cam);el.style.transform=`translate(${(v3.x+1)/2*vw+dx}px,${(1-v3.y)/2*vh+dy}px)`},pt=new T.Vector3();
 function step(dt,time,still){
- const s=cl(-story.getBoundingClientRect().top/vh,0,4),i=Math.floor(s),goal=Math.min(4,i+sm(s-i,.22,.8)),ease=still?1:1-Math.exp(-dt*5);qs=qs===null||still?goal:qs+(goal-qs)*ease;const q=qs,n=cl(Math.round(goal),0,4);
+ const s=cl(-story.getBoundingClientRect().top/vh/.5,0,4),i=Math.floor(s),goal=Math.min(4,i+mix(s-i,sm(s-i,0,1),.6)),ease=still?1:1-Math.exp(-dt*10);qs=qs===null||still?goal:qs+(goal-qs)*ease;const q=qs,n=cl(Math.round(goal),0,4);
  if(n!=on){steps[on].classList.remove('on');steps[n].classList.add('on');on=n}root.classList.toggle('dim',q>3.75);
  const pl=sm(q,3.1,3.6);ar+=(mix(8,+$('ar').value,pl)-ar)*ease;gy+=(mix(3,+$('gy').value,pl)-gy)*ease;
  Object.assign(S,{ar,gy,dig:mix(.3,1,sm(q,.1,1.35)),shape:sm(q,1.2,2),heap:mix(.35,1,sm(q,.1,1.1))*(1-sm(q,1.35,2.05)),wet:sm(q,2.1,3),green:sm(q,2.2,3)});
- const k=Object.values(S).map(v=>v.toFixed(3)).join();if(k!=key){key=k;build()}
+ const k=Object.values(S).map(v=>v.toFixed(3)).join();if(k!=key){key=k;build(still||++nb%3==0);owed=!still}else if(owed){owed=false;build(true)}
  const work=!still&&q<1.7?dig(time/6.5):q<1.7?cyc[4].slice(1):pose,e2=still?1:1-Math.exp(-dt*(q<1.7?9:2.5));if(q<1.7&&!still){work[2]=Math.max(work[2],-1.9-S.gy*S.dig*.7)}for(let a=0;a<5;a++)now[a]+=(work[a]-now[a])*e2;arm();
  rip.offset.set(time*.012,time*.018);const{rx,rz,cz}=geo;
  ducks.forEach((d,j)=>{const a=time*.09+j*.5+1.1,r=.5;d.position.set(Math.cos(a)*rx*r,level+.03+Math.sin(time*1.5+j)*.03,cz-rz*.3+Math.sin(a)*rz*.3);d.rotation.y=-a-Math.PI/2;d.visible=S.green>.6});
