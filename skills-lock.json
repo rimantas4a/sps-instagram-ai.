@@ -1,10 +1,31 @@
 {
   "skills": {
+    "3d-website-builder": {
+      "commit": "325d8ba22464cd21de405968d17f7bf1e4ab22ac",
+      "computedHash": "72fd12a4b78964b74f17dfa8969b93750392f1c19c6335b5004df3090bfafc81",
+      "skillPath": "plugins/motionsites-web-builder/skills/3d-website-builder/SKILL.md",
+      "source": "motionsites-ai/claude-skill",
+      "sourceType": "github"
+    },
+    "cinematic-scroll-websites": {
+      "commit": "325d8ba22464cd21de405968d17f7bf1e4ab22ac",
+      "computedHash": "bc0684e55cb8837117fddf4e4de8b590b6debaa0f0771672c5d729d063f896fa",
+      "skillPath": "plugins/motionsites-web-builder/skills/cinematic-scroll-websites/SKILL.md",
+      "source": "motionsites-ai/claude-skill",
+      "sourceType": "github"
+    },
     "find-skills": {
       "commit": "cf40f6eb937e8ec9212250622e95d59b276f6802",
       "computedHash": "049631f8f56e3cab50f24a50e0f05aaa2ba8f0181e68e15b4566dad0e5c03883",
       "skillPath": "skills/find-skills/SKILL.md",
       "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "motionsites-web-builder": {
+      "commit": "325d8ba22464cd21de405968d17f7bf1e4ab22ac",
+      "computedHash": "62f9e38fa52147d2540de21f201addeac1b4f1bbd41879f0e60c1436de5448c7",
+      "skillPath": "plugins/motionsites-web-builder/skills/motionsites-web-builder/SKILL.md",
+      "source": "motionsites-ai/claude-skill",
       "sourceType": "github"
     },
     "yt-audit": {
