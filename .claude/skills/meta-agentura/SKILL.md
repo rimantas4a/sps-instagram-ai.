@@ -19,6 +19,7 @@ Pradėk nuo to etapo, kurio prašoma. Viso proceso nevykdyk be reikalo.
 7. Rezultatų, atsiliepimų, kainų ir garantijų neišgalvok. Trūkstamą faktą žymėk `TRŪKSTA`.
 8. Vieno kliento duomenų, logotipų ir tekstų nenaudok kitam. SPS, KRA ir SBI yra atskiri projektai.
 9. Higgsfield naudok tik dropshipping projektui. Kitiems projektams vaizdus kurk kitais prijungtais įrankiais.
+10. Ši repozitorija vieša. `klientai/` turinio, išskyrus `_sablonas`, nekelk į git ir neviešink. Debesies sesijoje šie failai dingsta, todėl baigtą darbą atiduok vartotojui failu.
 
 ## Etapai
 
@@ -48,7 +49,7 @@ Pradėk nuo to etapo, kurio prašoma. Viso proceso nevykdyk be reikalo.
 ## Duomenys
 
 1. **Meta jungtis** (`https://mcp.facebook.com/ads`). Prieš darbą patikrink per ToolSearch, ar ji prijungta. Jei ne, vartotojas ją prideda claude.ai: Customize, Connectors, Add custom connector.
-2. **CSV eksportas** iš Ads Manager, jei jungties nėra. Dėk į `klientai/<klientas>/duomenys/`; šis aplankas į git nekeliamas.
+2. **CSV eksportas** iš Ads Manager, jei jungties nėra. Dėk į `klientai/<klientas>/duomenys/`.
 
 Skaičiuoklė veikia be diegimo (iš projekto šaknies):
 
