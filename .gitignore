@@ -1,0 +1,5 @@
+__pycache__/
+.claude-ads/
+# Repozitorija vieša: klientų duomenys į git nekeliami.
+klientai/*
+!klientai/_sablonas/
